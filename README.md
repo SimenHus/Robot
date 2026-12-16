@@ -1,10 +1,13 @@
-# Robot
-Robot related packages and programs
+# Jankbot7
+Big bot with big tings
 
-# Available peripherals:
-* RSPI Camera V2
-* Adafruit VL6180X
-* Adafruit Speaker w/Wires
-* Adafruit USB Ultimate GPS
-* Adafruit DPS310 Pressure sensor
-* Adafruit BNO-055 IMU
+
+# Toolchain for cross compilation
+cmake -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/toolchain-arm.cmake ..
+cmake --build .
+
+
+# Transfer to JB7 example
+scp ./tests/test_mru dev@192.168.1.21:/home/dev/simen/mru_test/
+scp ./tests/subscriber dev@192.168.1.21:/home/dev/simen/node_test/
+scp ./tests/publisher dev@192.168.1.21:/home/dev/simen/node_test/

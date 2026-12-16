@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings - Raspi Control</title>
+  <link rel="stylesheet" href="/static/css/common.css">
+  <link rel="stylesheet" href="/static/css/settings.css">
+  <script type="module" src="/static/js/settings.js" defer></script>
+</head>
+<body>
+  {{> partials/header.html}}
+
+  <main class="page-container">
+    <header class="page-heading">
+      <div>
+        <h1>Settings</h1>
+        <p>Configure your controller and connection.</p>
+      </div>
+    </header>
+
+    <section class="settings-card">
+      <h2>Controller</h2>
+
+      <label for="sensitivity">
+        Joystick sensitivity
+        <output id="sensitivity-value">100%</output>
+      </label>
+      <input id="sensitivity" type="range"
+             min="25" max="100" value="100">
+
+      <label for="deadzone">Joystick deadzone</label>
+      <select id="deadzone">
+        <option value="0.03">3%</option>
+        <option value="0.08" selected>8%</option>
+        <option value="0.15">15%</option>
+        <option value="0.20">20%</option>
+      </select>
+
+      <label for="control-mode">Input mode</label>
+      <select id="control-mode">
+        <option value="both">Keyboard and touch</option>
+        <option value="keyboard">Keyboard only</option>
+        <option value="touch">Touch only</option>
+      </select>
+    </section>
+
+    <section class="settings-card">
+      <h2>Connection</h2>
+
+      <label for="send-rate">Input update rate</label>
+      <select id="send-rate">
+        <option value="10">10 Hz</option>
+        <option value="20" selected>20 Hz</option>
+        <option value="30">30 Hz</option>
+        <option value="50">50 Hz</option>
+      </select>
+
+      <p class="help-text">
+        Higher rates send more frequent input updates.
+      </p>
+    </section>
+
+    <div class="settings-actions">
+      <button id="save-settings" type="button">
+        Save settings
+      </button>
+      <button id="reset-settings" type="button"
+              class="secondary-button">
+        Reset defaults
+      </button>
+    </div>
+
+    <p id="settings-message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

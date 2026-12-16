@@ -1,0 +1,602 @@
+
+
+.dashboard {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(320px, 1fr);
+
+    grid-template-rows:
+        auto
+        minmax(400px, 1fr)
+        auto
+        auto;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    min-height: 100vh;
+}
+
+
+/* --------------------------------------------------
+   Header
+-------------------------------------------------- */
+
+.dashboard-header {
+
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 12px 16px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header h1 {
+
+    margin: 0;
+
+    font-size: 1.3rem;
+
+    font-weight: 600;
+}
+
+
+/* --------------------------------------------------
+   Sensor status
+-------------------------------------------------- */
+
+.sensor-status {
+
+    display: flex;
+
+    gap: 20px;
+
+    align-items: center;
+}
+
+.sensor-status-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 0.9rem;
+}
+
+.status-light {
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    display: inline-block;
+
+    box-shadow:
+        0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.status-light.green {
+    background: #22c55e;
+}
+
+.status-light.yellow {
+    background: #eab308;
+}
+
+.status-light.red {
+    background: #ef4444;
+}
+
+
+/* --------------------------------------------------
+   Panels
+-------------------------------------------------- */
+
+.panel {
+
+    background: white;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.1);
+
+    overflow: hidden;
+}
+
+.panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 12px 16px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.panel-header h2 {
+
+    margin: 0;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+}
+
+.panel-header span {
+
+    font-size: 0.8rem;
+
+    color: #6b7280;
+}
+
+
+/* --------------------------------------------------
+   Map
+-------------------------------------------------- */
+
+.map-panel {
+
+    grid-column: 1;
+
+    grid-row: 2;
+
+    min-height: 400px;
+}
+
+#map {
+
+    width: 100%;
+
+    height: calc(100% - 49px);
+
+    min-height: 350px;
+}
+
+
+/* --------------------------------------------------
+   Attitude
+-------------------------------------------------- */
+
+.attitude-panel {
+
+    grid-column: 2;
+
+    grid-row: 2;
+}
+
+.artificial-horizon {
+
+    position: relative;
+
+    width: 240px;
+    height: 240px;
+
+    margin: 25px auto;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    border: 3px solid #374151;
+
+    background: #dbeafe;
+}
+
+.horizon {
+
+    position: absolute;
+
+    width: 160%;
+
+    height: 160%;
+
+    left: -30%;
+    top: -30%;
+
+    transform-origin: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #60a5fa 0%,
+            #60a5fa 50%,
+            #a16207 50%,
+            #a16207 100%
+        );
+
+    transition:
+        transform 0.1s linear;
+}
+
+.horizon-line {
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 100%;
+
+    height: 2px;
+
+    background: white;
+}
+
+.horizon-aircraft {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 110px;
+
+    height: 30px;
+}
+
+.horizon-aircraft span {
+
+    position: absolute;
+
+    top: 14px;
+
+    height: 3px;
+
+    background: #fbbf24;
+}
+
+.horizon-aircraft span:nth-child(1) {
+
+    left: 0;
+
+    width: 40px;
+}
+
+.horizon-aircraft span:nth-child(2) {
+
+    left: 35px;
+
+    width: 40px;
+}
+
+.horizon-aircraft span:nth-child(3) {
+
+    right: 0;
+
+    width: 40px;
+}
+
+
+/* --------------------------------------------------
+   Values
+-------------------------------------------------- */
+
+.value-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    padding: 15px;
+}
+
+.value {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.value span {
+
+    font-size: 0.75rem;
+
+    color: #6b7280;
+}
+
+.value strong {
+
+    font-size: 1.05rem;
+
+    font-weight: 600;
+}
+
+
+/* --------------------------------------------------
+   Navigation
+-------------------------------------------------- */
+
+.navigation-panel {
+
+    grid-column: 1;
+
+    grid-row: 3;
+}
+
+.navigation-panel .value-grid {
+
+    grid-template-columns:
+        repeat(4, 1fr);
+}
+
+
+/* --------------------------------------------------
+   Motion
+-------------------------------------------------- */
+
+.motion-panel {
+
+    grid-column: 2;
+
+    grid-row: 3;
+
+    padding-bottom: 15px;
+}
+
+.heave-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 15px;
+}
+
+.heave-scale {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    height: 120px;
+
+    font-size: 0.7rem;
+
+    color: #6b7280;
+}
+
+.heave-bar {
+
+    position: relative;
+
+    width: 25px;
+
+    height: 120px;
+
+    background: #e5e7eb;
+
+    border-radius: 5px;
+}
+
+.heave-zero {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: -5px;
+
+    right: -5px;
+
+    height: 2px;
+
+    background: #6b7280;
+}
+
+.heave-indicator {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 18px;
+
+    height: 18px;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background: #2563eb;
+
+    transition:
+        transform 0.1s linear;
+}
+
+.heave-value {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.heave-value span {
+
+    font-size: 0.75rem;
+
+    color: #6b7280;
+}
+
+.heave-value strong {
+
+    font-size: 1.1rem;
+}
+
+.acceleration {
+
+    padding:
+        0 15px;
+}
+
+.acceleration h3 {
+
+    margin:
+        0 0 8px;
+
+    font-size: 0.85rem;
+}
+
+.acceleration-values {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.acceleration-values div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.acceleration-values span {
+
+    font-size: 0.75rem;
+
+    color: #6b7280;
+}
+
+.acceleration-values strong {
+
+    font-size: 0.95rem;
+}
+
+
+/* --------------------------------------------------
+   Diagnostics
+-------------------------------------------------- */
+
+.diagnostics-panel {
+
+    grid-column: 1 / -1;
+
+    grid-row: 4;
+}
+
+#raw-event {
+
+    margin: 0;
+
+    padding: 12px 16px;
+
+    max-height: 180px;
+
+    overflow: auto;
+
+    font-size: 0.75rem;
+
+    background: #111827;
+
+    color: #d1d5db;
+}
+
+
+/* --------------------------------------------------
+   Mobile
+-------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows:
+            auto
+            400px
+            auto
+            auto
+            auto;
+    }
+
+    .map-panel,
+    .attitude-panel,
+    .navigation-panel,
+    .motion-panel,
+    .diagnostics-panel {
+
+        grid-column: 1;
+
+    }
+
+    .map-panel {
+        grid-row: 2;
+    }
+
+    .attitude-panel {
+        grid-row: 3;
+    }
+
+    .navigation-panel {
+        grid-row: 4;
+    }
+
+    .motion-panel {
+        grid-row: 5;
+    }
+
+    .diagnostics-panel {
+        grid-row: 6;
+    }
+
+    .dashboard-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .sensor-status {
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+}

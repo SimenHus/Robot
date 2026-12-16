@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Robot Dashboard</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="/static/css/common.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="module" src="/static/js/app.js" defer></script>
+
+</head>
+
+<body>
+{{> partials/header.html}}
+
+<div class="dashboard">
+
+    <!-- Header / overall status -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Robot Dashboard</h1>
+        </div>
+
+        <div class="sensor-status">
+
+            <div class="sensor-status-item">
+                <span
+                    id="navigation-status-light"
+                    class="status-light red"
+                ></span>
+
+                <span>Navigation</span>
+            </div>
+
+            <div class="sensor-status-item">
+                <span
+                    id="imu-status-light"
+                    class="status-light red"
+                ></span>
+
+                <span>IMU</span>
+            </div>
+
+            <div class="sensor-status-item">
+                <span
+                    id="timesync-status-light"
+                    class="status-light red"
+                ></span>
+
+                <span>Time Sync</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Map -->
+    <section class="panel map-panel">
+
+        <div class="panel-header">
+            <h2>Position</h2>
+
+            <span id="position-age">
+                No position
+            </span>
+        </div>
+
+        <div id="map"></div>
+
+    </section>
+
+
+    <!-- Attitude -->
+    <section class="panel attitude-panel">
+
+        <div class="panel-header">
+            <h2>Attitude</h2>
+
+            <span id="imu-status-text">
+                --
+            </span>
+        </div>
+
+        <div class="artificial-horizon">
+
+            <div
+                id="horizon"
+                class="horizon"
+            >
+                <div class="horizon-line"></div>
+            </div>
+
+            <div class="horizon-aircraft">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+        <div class="value-grid">
+
+            <div class="value">
+                <span>Roll</span>
+                <strong id="roll">--</strong>
+            </div>
+
+            <div class="value">
+                <span>Pitch</span>
+                <strong id="pitch">--</strong>
+            </div>
+
+            <div class="value">
+                <span>Heading</span>
+                <strong id="heading">--</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Navigation -->
+    <section class="panel navigation-panel">
+
+        <div class="panel-header">
+            <h2>Navigation</h2>
+
+            <span id="navigation-status-text">
+                No Fix
+            </span>
+        </div>
+
+        <div class="value-grid">
+
+            <div class="value">
+                <span>Latitude</span>
+                <strong id="latitude">--</strong>
+            </div>
+
+            <div class="value">
+                <span>Longitude</span>
+                <strong id="longitude">--</strong>
+            </div>
+
+            <div class="value">
+                <span>Altitude</span>
+                <strong id="altitude">--</strong>
+            </div>
+
+            <div class="value">
+                <span>UTC Time</span>
+                <strong id="utcTime">--</strong>
+            </div>
+
+            <div class="value">
+                <span>Position Age</span>
+                <strong id="position-age-value">--</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Motion -->
+    <section class="panel motion-panel">
+
+        <div class="panel-header">
+            <h2>Motion</h2>
+
+            <span id="imu-rate">
+                -- Hz
+            </span>
+        </div>
+
+        <div class="heave-container">
+
+            <div class="heave-scale">
+                <span>+1 m</span>
+                <span>0</span>
+                <span>-1 m</span>
+            </div>
+
+            <div class="heave-bar">
+
+                <div class="heave-zero"></div>
+
+                <div
+                    id="heave-indicator"
+                    class="heave-indicator"
+                ></div>
+
+            </div>
+
+            <div class="heave-value">
+
+                <span>Heave</span>
+
+                <strong id="heave">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="acceleration">
+
+            <h3>Acceleration</h3>
+
+            <div class="acceleration-values">
+
+                <div>
+                    <span>X</span>
+                    <strong id="acceleration-x">--</strong>
+                </div>
+
+                <div>
+                    <span>Y</span>
+                    <strong id="acceleration-y">--</strong>
+                </div>
+
+                <div>
+                    <span>Z</span>
+                    <strong id="acceleration-z">--</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Diagnostics -->
+    <section class="panel diagnostics-panel">
+
+        <div class="panel-header">
+            <h2>Diagnostics</h2>
+        </div>
+
+        <pre id="raw-event">Waiting for data...</pre>
+
+    </section>
+
+</div>
+
+</body>
+</html>

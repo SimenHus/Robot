@@ -1,0 +1,73 @@
+
+.page-container {
+  width: min(100% - 32px, 760px);
+  margin: 32px auto;
+  color: #f1f5f9;
+  font-family: system-ui, sans-serif;
+}
+
+.page-heading { margin-bottom: 24px; }
+.page-heading h1 { margin-bottom: 6px; }
+.page-heading p, .help-text { color: #929bad; }
+
+.settings-card {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #30394a;
+  border-radius: 16px;
+  background: #151a24;
+}
+
+.settings-card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.settings-card label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: .9rem;
+}
+
+.settings-card input,
+.settings-card select {
+  width: 100%;
+  min-height: 42px;
+  accent-color: #60a5fa;
+}
+
+.settings-card select {
+  padding: 8px 10px;
+  color: #f1f5f9;
+  background: #242d3c;
+  border: 1px solid #465168;
+  border-radius: 8px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.settings-actions button {
+  padding: 11px 16px;
+  color: white;
+  background: #2563eb;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.settings-actions .secondary-button {
+  background: #30394a;
+}
+
+#settings-message {
+  min-height: 1.5em;
+  color: #86efac;
+}

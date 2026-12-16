@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Robot Joystick</title>
+
+    <link rel="stylesheet" href="/static/css/common.css">
+    <link rel="stylesheet" href="/static/css/joystick.css">
+
+    <script type="module" src="/static/js/joystick.js" defer></script>
+</head>
+
+{{> partials/header.html}}
+<section id="remote-pad" class="remote-pad">
+
+  <div class="pad-layout">
+    <div class="movement">
+      <label>MOVE</label>
+      <div id="joystick" class="joystick"
+           role="application" aria-label="Virtual joystick">
+        <div class="joy-guide"></div>
+        <div id="stick" class="stick"></div>
+      </div>
+      <small>WASD / Arrow keys</small>
+    </div>
+
+    <div class="actions">
+      <label>ACTIONS</label>
+      <div class="action-grid">
+        <button class="action y" data-action="y"
+                aria-label="Y action">Y</button>
+        <button class="action a" data-action="a"
+                aria-label="A action">A</button>
+        <button class="action x" data-action="x"
+                aria-label="X action">X</button>
+        <button class="action b" data-action="b"
+                aria-label="B action">B</button>
+      </div>
+      <small>Q / Space / E / Shift</small>
+    </div>
+  </div>
+
+  <footer class="pad-footer">
+    <span>INPUT</span>
+    <span id="input-display">Neutral</span>
+    <button id="recenter" type="button">Recenter</button>
+  </footer>
+</section>
+
+</html>

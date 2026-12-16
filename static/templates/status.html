@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status - Raspi Control</title>
+  <link rel="stylesheet" href="/static/css/common.css">
+  <link rel="stylesheet" href="/static/css/status.css">
+  <script type="module" src="/static/js/status.js" defer></script>
+</head>
+<body>
+  {{> partials/header.html}}
+
+  <main class="page-container">
+    <header class="page-heading">
+      <div>
+        <h1>System status</h1>
+        <p>Live overview of your Raspberry Pi.</p>
+      </div>
+      <span id="system-state" class="state-badge">
+        Waiting for data
+      </span>
+    </header>
+
+    <section class="status-grid">
+      <article class="status-card">
+        <span class="metric-label">WebSocket</span>
+        <strong id="ws-status">Unknown</strong>
+        <span class="metric-note">Control connection</span>
+      </article>
+
+      <article class="status-card">
+        <span class="metric-label">Uptime</span>
+        <strong id="uptime">--</strong>
+        <span class="metric-note">System uptime</span>
+      </article>
+
+      <article class="status-card">
+        <span class="metric-label">CPU temperature</span>
+        <strong id="cpu-temp">-- °C</strong>
+        <span class="metric-note">Processor temperature</span>
+      </article>
+
+      <article class="status-card">
+        <span class="metric-label">Memory usage</span>
+        <strong id="memory">--%</strong>
+        <div class="meter">
+          <div id="memory-bar" class="meter-fill"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="status-card application-card">
+      <h2>Application</h2>
+      <dl>
+        <dt>Control mode</dt>
+        <dd id="control-mode">Unknown</dd>
+
+        <dt>Last input</dt>
+        <dd id="last-input">No data</dd>
+
+        <dt>Last update</dt>
+        <dd id="last-update">Never</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

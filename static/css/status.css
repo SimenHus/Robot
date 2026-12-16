@@ -1,0 +1,73 @@
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.status-card {
+  padding: 22px;
+  color: #f1f5f9;
+  background: #151a24;
+  border: 1px solid #30394a;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.metric-label, .metric-note {
+  display: block;
+  color: #929bad;
+  font-size: .85rem;
+}
+
+.status-card strong {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.state-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #30394a;
+  font-size: .8rem;
+}
+
+.state-badge.online { color: #86efac; }
+.state-badge.warning { color: #fcd34d; }
+
+.meter {
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 8px;
+  background: #30394a;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: #60a5fa;
+  transition: width .25s ease;
+}
+
+.application-card { margin-top: 18px; }
+.application-card h2 { margin-top: 0; }
+
+.application-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.application-card dt { color: #929bad; }
+.application-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .status-grid { grid-template-columns: 1fr; }
+  .application-card dl { grid-template-columns: 1fr; }
+}
